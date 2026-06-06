@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+    <meta charset="utf-8">
+    <title>Example Title</title>
+    <meta name="author" content="Your Name">
+    <meta name="description" content="Example description">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <link rel="stylesheet" href="">
+    <link rel="icon" type="image/x-icon" href="" />
+
+    <style>
+        * {
+            font-size: 18px;
+        }
+
+        .main {
+            display: grid;
+            grid-template-columns: auto auto auto auto auto auto auto;
+            grid-gap: 10px;
+
+        }
+
+        .item {
+            font-size: 2rem;
+            background: #ffd8d8;
+            border: solid 1px black;
+        }
+
+        .item:nth-child(1) {
+            grid-column-start: 1;
+            grid-column-end: 8;
+            height: 50px;
+        }
+
+        .item:nth-child(2) {
+            grid-column-start: 1;
+            grid-column-end: 8;
+            height: 270px;
+            align-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .item:nth-child(3) {
+            grid-column-start: 1;
+            grid-column-end: 3;
+            height: 200px;
+            align-content: center;
+            text-align: center;
+        }
+
+        .item:nth-child(4) {
+            grid-column-start: 3;
+            grid-column-end: 8;
+        }
+
+        .item:nth-child(5) {
+            grid-column-start: 1;
+            grid-column-end: 5;
+            height: 200px;
+        }
+
+        .item:nth-child(6) {
+            grid-column-start: 5;
+            grid-column-end: 8;
+        }
+
+        .item:nth-child(7) {
+            grid-column-start: 1;
+            grid-column-end: 8;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            height: auto;
+            grid-gap: 10px;
+            align-content: center;
+            padding: 10px;
+        }
+
+        .banner-img {
+            background-image: url('images/banner-1.jpg');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+
+        }
+
+        .banner-img>div {
+            background-color: rgba(0, 0, 0, 0.42);
+            height: 270px;
+            font-size: 50px;
+            align-content: center;
+        }
+
+        .footer .fBox {
+            background: #00faf0;
+            font-size: 1.5rem;
+            align-content: center;
+            text-align: center;
+        }
+
+        .footer .fBox:nth-child(1) {
+            margin-left: 10px;
+        }
+
+        .footer .fBox:nth-child(4) {
+            margin-right: 10px;
+        }
+
+
+        /****************** screen sizes **********/
+        /****** mobile devices******/
+        @media (max-width: 575px) {
+
+            .item:nth-child(3) {
+                grid-column-start: 1;
+                grid-column-end: 8;
+                height: 200px;
+                align-content: center;
+                text-align: center;
+            }
+
+            .item:nth-child(4) {
+                grid-column-start: 1;
+                grid-column-end: 8;
+                height: 200px;
+            }
+
+            .item:nth-child(5) {
+                grid-column-start: 1;
+                grid-column-end: 8;
+                height: 200px;
+            }
+
+            .item:nth-child(6) {
+                display: none;
+            }
+
+
+        }
+
+        @media (max-width: 768px) {
+
+            .footer {
+                height: 200px
+            }
+
+            .footer .fBox {}
+
+            .item:nth-child(7) {
+
+                display: grid;
+                grid-auto-columns: 1fr 1fr;
+
+            }
+
+            .footer .fBox:nth-child(1) {
+                margin-left: 0px;
+                grid-column-start: 1;
+                grid-column-end: 3;
+            }
+
+            .footer .fBox:nth-child(2) {
+                margin-left: 0px;
+                grid-column-start: 3;
+                grid-column-end: 5;
+            }
+
+            .footer .fBox:nth-child(4) {
+                margin-right: 0px;
+            }
+        }
+
+        .bounce-btn {
+            background: #01015f;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 15px;
+            cursor: pointer;
+            animation: bounce 1s ease infinite;
+            /* animation-name: bounce;
+            animation-duration: 1s;
+            animation-timing-function: ease;
+            animation-iteration-count: infinite;*/
+        }
+
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateX(-5X);
+            }
+
+            50% {
+                transform: translateX(-15px)
+            }
+        }
+
+        .main .item:nth-child(5) p {}
+
+        .card {
+            color: red !important;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: solid 5px hotpink;
+            border-top: solid 5px white;
+            border-radius: 50%;
+            animation: spin 2s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% {transform: rotate(0deg)}
+            100% {transform: rotate(360deg)}
+        }
+        
+        .card p {
+            color: green !important;
+        }
+        p {
+            color: orange;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="spinner"></div>
+    
+    <div class="card">
+        <h2>Welcome</h2>
+        <p>This is a content that will fade off smoothly</p>
+    </div>
+    <div class="main">
+        <div class="item">Header</div>
+        <div class="item banner-img">
+            <div>Top Banner</div>
+        </div>
+        <div class="item">left Image</div>
+        <div class="item">Right Content</div>
+        <div class="item">
+            <p>left content</p>
+            <button class="bounce-btn">Click me</button>
+        </div>
+        <div class="item">right Image</div>
+        <div class="item footer">
+            <div class="fBox">Footer Box 1</div>
+            <div class="fBox">Footer Box 2</div>
+            <div class="fBox">Footer Box 3</div>
+            <div class="fBox">Footer Box 4</div>
+
+
+        </div>
+    </div>
+
+    <script>
+
+    </script>
+
+</body>
+
+</html>

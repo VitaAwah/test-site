@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>About Us</title>
+    <link type="text/css" rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<style>
+    #heading {}
+
+    div img {}
+
+
+
+    .list li {
+        display: flex;
+        justify-content: space-between;
+        margin: 15px 0px;
+        color: blue;
+        padding: 5px;
+        background-color: cadetblue;
+        font-weight: bold;
+        width: 25%;
+        list-style: none;
+    }
+
+    .list li button {
+        margin-left: 15px;
+    }
+
+</style>
+
+<body>
+
+    <p>HTML</p>
+    <p>CSS</p>
+    <p>JavaScript</p>
+
+    <ul id="list">
+    </ul>
+    <button id="btn">Hide</button> <button id="show">Show</button>
+
+    <h2>My Heading</h2>
+
+
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script>
+        $(document).ready(function() {
+            $('p').each(function(x) {
+
+                $(this).text((x + 1) + ' : ' + $(this).text()).css('color', 'green');
+
+
+                if (x === 1) {
+                    $(this).css('color', 'red');
+                }
+                
+                 $('#list').append(`<li> ${$(this).text()} </li>`);
+
+            });
+            
+            $('#btn').click(function(){
+                $('#list').fadeIn(1000);
+            })
+            $('#show').click(function(){
+                $('#list').fadeOut(1000);
+            })
+            
+
+        });
+
+    </script>
+
+
+
+
+
+</body>
+
+</html>

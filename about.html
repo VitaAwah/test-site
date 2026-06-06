@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>About Us</title>
+    <link type="text/css" rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<style>
+    #heading {}
+
+    div img {}
+    
+   
+    
+    .list li {
+        display: flex;
+        justify-content: space-between;
+       margin: 15px 0px;
+        color: blue;
+        padding: 5px;
+        background-color: cadetblue;
+        font-weight: bold;
+        width: 25%;
+        list-style: none;
+    }
+    
+    .list li button {
+        margin-left: 15px;
+    }
+</style>
+
+<body>
+
+    <label for="name">To Do List</label><br>
+    <input type="text" id="item" placeholder="Enter item">
+    <button id="add">Add</button> <button id="remove">Remove</button> <button id="format">Format</button>
+    <ul id="list">
+        
+    </ul>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script>
+        $(document).ready(function(){
+            
+            $('#add').click(function(){                
+                let input = $('#item').val().trim();
+                
+                if(input === '') {
+                    return;
+                }   
+                
+               $('#list').append(`<li>${input} <button id="deleteBtn">X</button></li>`);
+                
+                $('#item').val('');
+                
+            })
+            
+            $('#remove').click(function() {
+                $('#list li').last().remove();
+            })
+            
+            $('#format').click(function() {
+                $('#list').addClass('list');
+            })
+            
+            $('#list').on('click', '#deleteBtn', function() {
+                    $(this).parent('li').remove();
+                })
+        });
+                
+            
+        
+        
+
+    </script>
+
+
+
+
+
+</body>
+
+</html>
