@@ -1,0 +1,7 @@
+# Ignore these files and folders
+config.php
+.env
+node_modules/
+uploads/
+*.log
+.DS_Store
